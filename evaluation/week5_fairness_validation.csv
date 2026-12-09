@@ -1,0 +1,9 @@
+candidate_id,attribute,groups,four_fifths_ratio,recall_gap_pp
+A_LogisticRegression,gender,"f: n=2404, sel=0.103, recall=0.478; m: n=5817, sel=0.099, recall=0.502",0.9565234268856022,2.368847627468318
+A_LogisticRegression,age_band,"20-29: n=2132, sel=0.100, recall=0.539; 30-39: n=4212, sel=0.105, recall=0.481; 40-49: n=1381, sel=0.097, recall=0.500; 50-60: n=496, sel=0.062, recall=0.367",0.5942437923250564,17.22222222222222
+B_RandomForest,gender,"f: n=2404, sel=0.114, recall=0.530; m: n=5817, sel=0.094, recall=0.489",0.8310843359837687,4.085617447686412
+B_RandomForest,age_band,"20-29: n=2132, sel=0.098, recall=0.506; 30-39: n=4212, sel=0.107, recall=0.516; 40-49: n=1381, sel=0.092, recall=0.509; 50-60: n=496, sel=0.069, recall=0.300",0.6401902582075674,21.595744680851066
+C_XGBoost,gender,"f: n=2404, sel=0.109, recall=0.530; m: n=5817, sel=0.096, recall=0.509",0.8783982440349546,2.162540524609491
+C_XGBoost,age_band,"20-29: n=2132, sel=0.100, recall=0.544; 30-39: n=4212, sel=0.108, recall=0.513; 40-49: n=1381, sel=0.088, recall=0.518; 50-60: n=496, sel=0.060, recall=0.367",0.5574574715889038,17.777777777777775
+HISTORICAL_LABELS,age_band,20-29: promoted rate=0.084; 30-39: promoted rate=0.089; 40-49: promoted rate=0.083; 50-60: promoted rate=0.060,0.6775480439258751,
+HISTORICAL_LABELS,gender,f: promoted rate=0.097; m: promoted rate=0.080,0.8336682612793654,
