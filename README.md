@@ -62,7 +62,8 @@ Data dictionary, checksums and licence status: [data/README.md](data/README.md).
 | W2 | Requirements, evaluation criteria, V1 architecture | [Requirements](docs/week2_requirements.md) · [Evaluation criteria](docs/week2_evaluation_criteria.md) · [Architecture](docs/week2_architecture_v1.png) · [Decisions + traceability](docs/week2_architecture_decisions.md) | ✅ |
 | W3 | V1 data pipeline | [Notebook](notebooks/week3_pipeline.ipynb) · [Data inventory](docs/week3_data_inventory.md) · [Pipeline diagram](docs/week3_pipeline_diagram.png) · [Pipeline decisions](docs/week3_pipeline_decisions.md) | ✅ |
 | W4 | Data quality and bias audit | [Report](docs/week4_data_quality_report.md) ([PDF](docs/week4_data_quality_report.pdf)) · [Checks notebook](notebooks/week4_data_quality_checks.ipynb) | ✅ **GO WITH CONDITIONS** |
-| W5+ | Model development, evaluation, implementation | — | Pending |
+| W5 | Model selection (build / buy / adopt / adapt) | [MSDR](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)) · [Notebook](notebooks/week5_model_selection.ipynb) · [10-item eval](evaluation/week5_private_eval.json) · [Results](evaluation/week5_evaluation_results.csv) | ⚠️ **PROVISIONAL: XGBoost** |
+| W6+ | Integration, fairness interventions, formal evaluation | — | Pending |
 
 ## Week 4 Quality Gate: GO WITH CONDITIONS
 
@@ -76,11 +77,43 @@ Data dictionary, checksums and licence status: [data/README.md](data/README.md).
 
 **Conditions:** (1) gender and age are excluded from model inputs and used only for auditing; (2) missing values are handled inside the training pipeline (fitted on the training split only); (3) a fairness audit is reported with every model result; (4) evaluation uses PR-AUC and Precision@10%, not accuracy; (5) rankings remain decision support.
 
+**Unresolved actions:**
+
+| Action | When | Status (10 Dec 2026) |
+|---|---|---|
+| Fairness controls and audit of the top-10% list by gender and age band (historical age ratio 0.72) | Weeks 5–6 | **Audit done in Week 5** (validation split): gender passes; age **fails** for all candidates (ratio 0.56–0.64). Controls moved to Topic 6. |
+| Test a within-department standardised training score (department means range from 50.2 to 84.6) | Week 5 | **Not done in Week 5**; moved to Topic 6 (MSDR Section 8). |
+| Timeliness, licence and consent are **N.V.**; re-review if provenance information is found | Ongoing | Still N.V.; no new provenance information found. |
+
+## Week 5 Model Selection: PROVISIONAL — XGBoost 3.4.1 (local)
+
+**Decision:** build a lightweight task-specific classifier (no API, no pretrained model, no fine-tuning). Three candidates were tested on the same data, preprocessing, split and rubric; the test split is reserved for Topic 8 and was **not** scored.
+
+| Validation split (8,221 employees) | A: Logistic Regression | B: Random Forest | C: XGBoost |
+|---|---|---|---|
+| PR-AUC (≥ 0.35) | 0.537 | 0.522 | **0.558** |
+| Precision@10% (≥ 0.25) / Lift@10% (≥ 3.0) | 0.421 / 4.94 | 0.428 / 5.03 | **0.439 / 5.16** |
+| 10-item private evaluation | 5 / 10 | 5 / 10 | 5 / 10 |
+| Time to explain top 10% | 0.008 s | 187.6 s | 0.33 s |
+| Age four-fifths ratio (≥ 0.80) | 0.59 ❌ | 0.64 ❌ | 0.56 ❌ |
+
+**Why provisional:** every candidate fails the age fairness check (RAI1), which is a Topic 4 re-review trigger. XGBoost is selected for integration and fairness work only, not for user-facing ranking.
+
+**Outstanding actions (Topic 6):**
+
+| Action | Requirement |
+|---|---|
+| Test a within-department standardised training score | FR4, FR5, RAI1 |
+| Measure and mitigate `length_of_service` as an age proxy, without using age as an input | RAI1 |
+| Light tuning with cross-validation on the training split only | NFR1, NFR5 |
+| Re-run the 10 items and the fairness audit after each change | RAI1 |
+| Add the decision-support notice and age audit to every ranked view | RAI3 |
+
 ## How to Run (VS Code or Google Colab)
 
 **VS Code (local):**
 
-1. Install Python 3.10 or later and the VS Code **Python** and **Jupyter** extensions.
+1. Install Python 3.12 or later (needed by XGBoost 3.4) and the VS Code **Python** and **Jupyter** extensions.
 2. Open this folder in VS Code, then create and activate a virtual environment:
    ```bash
    python -m venv .venv
@@ -90,6 +123,7 @@ Data dictionary, checksums and licence status: [data/README.md](data/README.md).
 3. Open `notebooks/week3_pipeline.ipynb`, select the `.venv` kernel and choose **Run All**. The notebook uses the repository root as its base folder.
 4. Check that Cell 9 prints **PASS** and that the prepared table's SHA-256 starts with `1dd337e5`.
 5. Open `notebooks/week4_data_quality_checks.ipynb` and choose **Run All**.
+6. Open `notebooks/week5_model_selection.ipynb` and choose **Run All** (about 5–10 minutes; most of the time is Random Forest explanations). Results are written to `evaluation/`.
 
 **Google Colab:** upload `employee_promotion.csv` to `/content/week3_project/data/raw/` and run all cells. The notebook detects Colab automatically.
 
@@ -112,6 +146,8 @@ ai-engineering-talentrank/
 │   ├── week3_pipeline_decisions.md
 │   ├── week4_data_quality_report.md
 │   ├── week4_data_quality_report.pdf
+│   ├── week5_model_selection_decision_record.md
+│   ├── week5_model_selection_decision_record.pdf
 │   └── references.md
 ├── data/
 │   ├── README.md
@@ -123,8 +159,16 @@ ai-engineering-talentrank/
 │       └── pipeline_manifest.json
 ├── notebooks/
 │   ├── week3_pipeline.ipynb
-│   └── week4_data_quality_checks.ipynb
+│   ├── week4_data_quality_checks.ipynb
+│   └── week5_model_selection.ipynb
 ├── src/
 ├── evaluation/
+│   ├── week5_private_eval.json         # 10-item private evaluation
+│   ├── week5_evaluation_results.csv    # actual outputs, scores, latency
+│   ├── week5_summary.json              # validation metrics + acceptance
+│   ├── week5_fairness_validation.csv
+│   ├── week5_bootstrap_differences.json
+│   ├── week5_run_config.json
+│   └── week5_split_ids.csv             # train / validation / test IDs
 └── prompts/
 ```
