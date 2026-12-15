@@ -94,7 +94,7 @@ Data dictionary, checksums and licence status: [data/README.md](data/README.md).
 | PR-AUC (≥ 0.35) | 0.537 | 0.522 | **0.558** |
 | Precision@10% (≥ 0.25) / Lift@10% (≥ 3.0) | 0.421 / 4.94 | 0.428 / 5.03 | **0.439 / 5.16** |
 | 10-item private evaluation | 5 / 10 | 5 / 10 | 5 / 10 |
-| Time to explain top 10% | 0.008 s | 187.6 s | 0.33 s |
+| Time to explain top 10% | 0.010 s | 144.9 s | 0.14 s |
 | Age four-fifths ratio (≥ 0.80) | 0.59 ❌ | 0.64 ❌ | 0.56 ❌ |
 
 **Why provisional:** every candidate fails the age fairness check (RAI1), which is a Topic 4 re-review trigger. XGBoost is selected for integration and fairness work only, not for user-facing ranking.
