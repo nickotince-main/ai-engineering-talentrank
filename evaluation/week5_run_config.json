@@ -3,19 +3,19 @@
   "scope": "Controlled academic model development on the public Kaggle employee promotion dataset only (Topic 4 report, Section 8). Conditions: gender/age excluded from inputs; missing values handled inside training; fairness audit with every result; PR-AUC and Precision@10% instead of accuracy; decision support only.",
   "seed": 42,
   "environment": {
-    "python": "3.13.18",
-    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
-    "processor": "x86_64",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1",
     "shap": "0.54.1",
-    "pandas": "3.0.5",
-    "numpy": "2.5.3"
+    "pandas": "2.2.3",
+    "numpy": "2.2.1"
   },
   "data": {
-    "path": "data/pipeline_v1/tabular/prepared_table.csv",
+    "path": "data\\pipeline_v1\\tabular\\prepared_table.csv",
     "sha256": "1dd337e5f887f88b98a95f1b98207e557641f6363144abe6447f810468cec76e",
-    "manifest": "data/pipeline_v1/tabular/pipeline_manifest.json"
+    "manifest": "data\\pipeline_v1\\tabular\\pipeline_manifest.json"
   },
   "split": {
     "method": "stratified 70/15/15",
@@ -57,5 +57,5 @@
     }
   },
   "latency_boundary": "single-employee predict_proba incl. preprocessing, after one warm-up call; training excluded",
-  "date_run": "2026-12-10"
+  "date_run": "2026-12-15"
 }
