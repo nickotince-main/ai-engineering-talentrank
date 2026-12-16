@@ -5,5 +5,13 @@ B_RandomForest,gender,"f: n=2404, sel=0.114, recall=0.530; m: n=5817, sel=0.094,
 B_RandomForest,age_band,"20-29: n=2132, sel=0.098, recall=0.506; 30-39: n=4212, sel=0.107, recall=0.516; 40-49: n=1381, sel=0.092, recall=0.509; 50-60: n=496, sel=0.069, recall=0.300",0.6401902582075674,21.595744680851066
 C_XGBoost,gender,"f: n=2404, sel=0.109, recall=0.530; m: n=5817, sel=0.096, recall=0.509",0.8783982440349546,2.162540524609491
 C_XGBoost,age_band,"20-29: n=2132, sel=0.100, recall=0.544; 30-39: n=4212, sel=0.108, recall=0.513; 40-49: n=1381, sel=0.088, recall=0.518; 50-60: n=496, sel=0.060, recall=0.367",0.5574574715889038,17.777777777777775
+D_HistGradientBoosting,gender,"f: n=2404, sel=0.110, recall=0.539; m: n=5817, sel=0.096, recall=0.513",0.8686497935459179,2.5972590627763137
+D_HistGradientBoosting,age_band,"20-29: n=2132, sel=0.099, recall=0.528; 30-39: n=4212, sel=0.108, recall=0.529; 40-49: n=1381, sel=0.090, recall=0.518; 50-60: n=496, sel=0.062, recall=0.400",0.5773026315789473,12.925531914893618
+E_LightGBM,gender,"f: n=2404, sel=0.113, recall=0.539; m: n=5817, sel=0.095, recall=0.504",0.8356591734166591,3.4519599174771654
+E_LightGBM,age_band,"20-29: n=2132, sel=0.101, recall=0.517; 30-39: n=4212, sel=0.107, recall=0.527; 40-49: n=1381, sel=0.089, recall=0.509; 50-60: n=496, sel=0.069, recall=0.400",0.6416129032258064,12.6595744680851
+F_CatBoost,gender,"f: n=2404, sel=0.108, recall=0.530; m: n=5817, sel=0.097, recall=0.513",0.8933021250710782,1.735190097259065
+F_CatBoost,age_band,"20-29: n=2132, sel=0.109, recall=0.550; 30-39: n=4212, sel=0.104, recall=0.521; 40-49: n=1381, sel=0.089, recall=0.500; 50-60: n=496, sel=0.054, recall=0.367",0.49809635885366194,18.33333333333334
+G_ExplainableBoosting,gender,"f: n=2404, sel=0.106, recall=0.522; m: n=5817, sel=0.098, recall=0.517",0.9241660676891922,0.44577070439139055
+G_ExplainableBoosting,age_band,"20-29: n=2132, sel=0.102, recall=0.561; 30-39: n=4212, sel=0.106, recall=0.508; 40-49: n=1381, sel=0.090, recall=0.526; 50-60: n=496, sel=0.069, recall=0.367",0.6473672790394908,19.444444444444446
 HISTORICAL_LABELS,age_band,20-29: promoted rate=0.084; 30-39: promoted rate=0.089; 40-49: promoted rate=0.083; 50-60: promoted rate=0.060,0.6775480439258751,
 HISTORICAL_LABELS,gender,f: promoted rate=0.097; m: promoted rate=0.080,0.8336682612793654,

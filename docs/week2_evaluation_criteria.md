@@ -1,7 +1,6 @@
 # Week 2 Evaluation Criteria — TalentRank
 
-**Project:** TalentRank: Explainable Machine Learning for Employee Promotion Prediction and Ranking
-
+**Project:** TalentRank — Explainable Machine Learning for Employee Promotion Prediction and Ranking
 **Version:** 1.0
 
 Thresholds are proposed engineering targets. They must not be reported as achieved until testing is complete.

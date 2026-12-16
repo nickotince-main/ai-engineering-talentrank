@@ -1,6 +1,6 @@
 # Week 4 — Data Quality & Bias Report: TalentRank
 
-**Project:** TalentRank: Explainable Machine Learning for Employee Promotion Prediction and Ranking  
+**Project:** TalentRank — Explainable Machine Learning for Employee Promotion Prediction and Ranking  
 **Evidence:** `notebooks/week4_data_quality_checks.ipynb` (all figures below), `notebooks/week3_pipeline.ipynb`  
 **Labels:** **Observed** = measured in the data · **Inferred risk** = plausible consequence, not proven · **N.V.** = Not Verified
 
