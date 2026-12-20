@@ -2,7 +2,7 @@
 
 **Project:** TalentRank — Explainable Machine Learning for Employee Promotion Prediction and Ranking  
 **Student:** Nik Muhammad Muqri Hazim Bin Nik Nor Ahmarizam (A24AI0071) · SAIA3113 AI Engineering  
-**Version:** 2.0 · 16 December 2026 · **Decision status:** **PROVISIONAL** — LightGBM (Light Gradient Boosting Machine) selected for integration and fairness work only  
+**Version:** 2.1 · 20 December 2026 · **Decision status:** **PROVISIONAL** — LightGBM (Light Gradient Boosting Machine) selected for integration and fairness work only  
 **Evidence:** `notebooks/week5_model_selection.ipynb` (all numbers below come from it), the `evaluation/` folder (results files), `docs/week4_data_quality_report.md`  
 **Labels:** **Observed** = measured in this run · **Inferred risk** = a likely result that is not proven · **N.V.** = Not Verified · **Not Tested** = not run, with a reason
 
@@ -286,12 +286,12 @@ The three version 1 comparisons are kept in `week5_bootstrap_differences.json` a
 | Quality is tied with the best model | PR-AUC 0.559 against CatBoost's 0.566. The difference is not clear (interval −0.001 to +0.014). Precision@10% 0.439 against 0.442, also not clear. |
 | Fairest of the two tied models | Age ratio 0.64 against 0.50 for CatBoost. Age recall gap 12.7 pp against 18.3 pp. LightGBM has the smallest age recall gap of all seven models. |
 | Fast explanations and scoring (FR5, NFR4) | 0.11 seconds to explain the whole top 10%, with 100% coverage. 0.020 seconds to score and rank 8,221 employees. |
-| Fastest training | 0.21 seconds. This helps the many re-runs planned for the fairness work in Topic 6. |
+| Fastest training | 0.21 seconds. This helps the many re-runs planned for the fairness work after Topic 6. |
 
 **Accepted trade-offs:**
 
 - LightGBM needs one extra library, compared with Logistic Regression.
-- Its explanations are less stable than CatBoost's or XGBoost's. The lowest top-5 overlap is 80%, which passes NFR2 but only just. We will watch it in Topic 6.
+- Its explanations are less stable than CatBoost's or XGBoost's. The lowest top-5 overlap is 80%, which passes NFR2 but only just. We will watch it in the fairness work after Topic 6.
 - Its PR-AUC is 0.007 lower than CatBoost's. This difference is not clear.
 
 **Why not the others:**
@@ -312,10 +312,10 @@ The three version 1 comparisons are kept in `week5_bootstrap_differences.json` a
 
 | Option | Decision | Reason |
 |---|---|---|
-| Prompting and guardrails | Not applicable to the model | The model is not an LLM. The RAI3 notice will be added to the user interface in Topic 6. |
+| Prompting and guardrails | Prompting: not applicable. Guardrails: **done in Topic 6** | The model is not an LLM, so there are no prompts. Topic 6 added input and output guardrails, a structured output and the RAI3 notice to every result (`docs/week6_integration_report.md`). |
 | RAG (Retrieval-Augmented Generation) | Not needed | The task does not use outside or changing knowledge. |
 | Fine-tuning (including Parameter-Efficient Fine-Tuning and Low-Rank Adaptation) | Not applicable | There are no pretrained weights. It would also not fix a fairness gap that comes from the labels. |
-| **Task-specific interventions (Topic 6)** | **Planned** | 1) Test a training score standardised within each department. 2) Measure how much `length_of_service` acts as a stand-in for age, and test a fix (for example, giving different weights to training rows) **without** using age as an input. 3) Light tuning with cross-validation on the training split only. 4) Re-run the same 30 items and the validation fairness audit after each change. 5) Keep the age audit and a human-review flag on every ranked list. |
+| **Task-specific interventions (moved from Topic 6 to the next milestone)** | **Planned** | The Topic 6 lab is about integration, and it says not to change the model without a strong reason. So this model-level work was moved to the next milestone, before the final evaluation in Topic 8. Topic 6 added a fairness warning in the notice and review flags on every result. Planned work: 1) Test a training score standardised within each department. 2) Measure how much `length_of_service` acts as a stand-in for age, and test a fix (for example, giving different weights to training rows) **without** using age as an input. 3) Light tuning with cross-validation on the training split only. 4) Re-run the same 30 items and the validation fairness audit after each change. 5) Keep the age audit and a human-review flag on every ranked list. |
 
 ---
 
@@ -323,9 +323,9 @@ The three version 1 comparisons are kept in `week5_bootstrap_differences.json` a
 
 | Trigger | Action |
 |---|---|
-| After the Topic 6 changes, the age ratio is still below 0.80 or the age recall gap is above 10 pp | Keep the status as PROVISIONAL (on hold for user-facing use). Report it to the lecturer. Try a different fairness method. |
+| After the fairness changes (next milestone), the age ratio is still below 0.80 or the age recall gap is above 10 pp | Keep the status as PROVISIONAL (on hold for user-facing use). Report it to the lecturer. Try a different fairness method. |
 | PR-AUC below 0.35 or Precision@10% below 0.25 on the final test split (Topic 8) | Re-open the selection. Compare with the fallback (Logistic Regression). |
-| Another candidate becomes clearly fairer with no clear quality loss after the Topic 6 changes | Swap to that candidate, and record the change in a new version of this record. |
+| Another candidate becomes clearly fairer with no clear quality loss after the fairness changes | Swap to that candidate, and record the change in a new version of this record. |
 | Logistic Regression matches LightGBM after the changes | Swap to Logistic Regression, because it is simpler and easier to explain. |
 | Explanation top-5 overlap falls below 80% | Investigate before integration. |
 | A new data version (fingerprint change), licence or consent information is found, or there is any plan to use real employee data | A new Topic 4 review before any use. |
@@ -337,10 +337,11 @@ The three version 1 comparisons are kept in `week5_bootstrap_differences.json` a
 
 | Field | Value |
 |---|---|
-| MSDR version | 2.0 (1.0: 10 December 2026; 1.1: 15 December 2026) |
-| Date | 16 December 2026 |
+| MSDR version | 2.1 (1.0: 10 December 2026; 1.1: 15 December 2026; 2.0: 16 December 2026) |
+| Date | 20 December 2026 |
 | Change in 1.1 | Re-run on the student's laptop. The item runner now turns empty item values into proper missing values, so item E06 (no education value) is treated as "Missing" with every pandas version. Metrics, fairness results and item scores did not change. |
 | Change in 2.0 | Lecturer feedback. Four candidates were added (D to G). A rank score, 20 extra random items and an expected item score were added. The 10 main items and the pass/fail rule did not change, and the results for A, B and C did not change. The provisional choice changed from XGBoost to LightGBM (Section 7). The writing style changed: full names for abbreviations, no emoji, and simpler sentences. |
+| Change in 2.1 | Topic 6 note only. The model-level fairness work (Section 8) moved from Topic 6 to the next milestone, because the Topic 6 lab is about integration. Guardrails and the decision-support notice were done in Topic 6. No result, model or decision changed. |
 | Owner | Nik Muhammad Muqri Hazim Bin Nik Nor Ahmarizam (A24AI0071) |
 | Models tested | scikit-learn 1.9.1 (`LogisticRegression`, `RandomForestClassifier`, `HistGradientBoostingClassifier`); xgboost 3.4.1; lightgbm 4.7.0; catboost 1.2.10; interpret-core 0.7.8; shap 0.54.1 |
 | Data | `data/pipeline_v1/tabular/prepared_table.csv`, SHA-256 `1dd337e5…`; split in `evaluation/week5_split_ids.csv` |
