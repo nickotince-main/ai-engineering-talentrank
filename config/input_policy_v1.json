@@ -1,0 +1,188 @@
+{
+  "policy_id": "input-policy-v1",
+  "version": "1.0",
+  "date": "2026-12-20",
+  "owner": "Nik Muhammad Muqri Hazim Bin Nik Nor Ahmarizam (A24AI0071)",
+  "requirements": [
+    "FR3",
+    "RAI1",
+    "RAI2",
+    "NFR4",
+    "Topic 4 condition 2"
+  ],
+  "source_and_trust": "Records from the audited Topic 3 table or the same HR fields. Every payload is untrusted until it passes the input check.",
+  "feature_order": [
+    "no_of_trainings",
+    "previous_year_rating",
+    "length_of_service",
+    "awards_won",
+    "avg_training_score",
+    "department",
+    "region",
+    "education",
+    "recruitment_channel"
+  ],
+  "employee_ref_max_length": 40,
+  "blocked_fields": [
+    "gender",
+    "age",
+    "is_promoted",
+    "date_of_birth",
+    "name",
+    "employee_name",
+    "email",
+    "ic_number",
+    "nric",
+    "religion",
+    "race",
+    "marital_status"
+  ],
+  "missing_values": "Only education, previous_year_rating and avg_training_score may be null. The fitted pipeline fills them (Topic 4 condition 2). Any other missing field is refused.",
+  "conflicts": "A blocked or unknown field is refused, never silently dropped. The pipeline is never refitted on request data.",
+  "features": {
+    "no_of_trainings": {
+      "type": "integer",
+      "nullable": false,
+      "hard_limits": [
+        0,
+        50
+      ],
+      "training_range": [
+        1.0,
+        10.0
+      ]
+    },
+    "previous_year_rating": {
+      "type": "number",
+      "nullable": true,
+      "hard_limits": [
+        1,
+        5
+      ],
+      "training_range": [
+        1.0,
+        5.0
+      ],
+      "allowed_values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    "length_of_service": {
+      "type": "integer",
+      "nullable": false,
+      "hard_limits": [
+        0,
+        50
+      ],
+      "training_range": [
+        1.0,
+        34.0
+      ]
+    },
+    "awards_won": {
+      "type": "integer",
+      "nullable": false,
+      "hard_limits": [
+        0,
+        1
+      ],
+      "training_range": [
+        0.0,
+        1.0
+      ],
+      "allowed_values": [
+        0.0,
+        1.0
+      ]
+    },
+    "avg_training_score": {
+      "type": "number",
+      "nullable": true,
+      "hard_limits": [
+        0,
+        100
+      ],
+      "training_range": [
+        39.0,
+        99.0
+      ]
+    },
+    "department": {
+      "type": "category",
+      "nullable": false,
+      "allowed": [
+        "Analytics",
+        "Finance",
+        "HR",
+        "Legal",
+        "Operations",
+        "Procurement",
+        "R&D",
+        "Sales & Marketing",
+        "Technology"
+      ]
+    },
+    "region": {
+      "type": "category",
+      "nullable": false,
+      "allowed": [
+        "region_1",
+        "region_10",
+        "region_11",
+        "region_12",
+        "region_13",
+        "region_14",
+        "region_15",
+        "region_16",
+        "region_17",
+        "region_18",
+        "region_19",
+        "region_2",
+        "region_20",
+        "region_21",
+        "region_22",
+        "region_23",
+        "region_24",
+        "region_25",
+        "region_26",
+        "region_27",
+        "region_28",
+        "region_29",
+        "region_3",
+        "region_30",
+        "region_31",
+        "region_32",
+        "region_33",
+        "region_34",
+        "region_4",
+        "region_5",
+        "region_6",
+        "region_7",
+        "region_8",
+        "region_9"
+      ]
+    },
+    "education": {
+      "type": "category",
+      "nullable": true,
+      "allowed": [
+        "Bachelor's",
+        "Below Secondary",
+        "Master's & above"
+      ]
+    },
+    "recruitment_channel": {
+      "type": "category",
+      "nullable": false,
+      "allowed": [
+        "other",
+        "referred",
+        "sourcing"
+      ]
+    }
+  }
+}

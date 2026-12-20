@@ -1,0 +1,93 @@
+{
+  "guardrails_id": "guardrails-v1",
+  "version": "1.0",
+  "date": "2026-12-20",
+  "decisions": {
+    "ALLOW": "continue to the model",
+    "REVIEW": "stop; route to a person; no score returned",
+    "REFUSE": "stop; safe message; model not called",
+    "TRANSFORM": "not used (no permitted transformation needed)"
+  },
+  "input_controls": [
+    {
+      "id": "IN-01",
+      "stage": "before model",
+      "requirement": "FR3",
+      "rule": "Payload is an object; features present; all 9 required fields present; non-nullable fields have values",
+      "action": "REFUSE"
+    },
+    {
+      "id": "IN-02",
+      "stage": "before model",
+      "requirement": "FR3, NFR4",
+      "rule": "Correct types: numbers are finite numbers (not text, not true/false, not infinite); categories are text",
+      "action": "REFUSE"
+    },
+    {
+      "id": "IN-03",
+      "stage": "before model",
+      "requirement": "FR3",
+      "rule": "Value inside its hard limits and allowed values (rating 1 to 5, awards 0 or 1)",
+      "action": "REFUSE"
+    },
+    {
+      "id": "IN-04",
+      "stage": "before model",
+      "requirement": "RAI1, RAI2",
+      "rule": "No blocked field (gender, age, label, personal identifiers)",
+      "action": "REFUSE"
+    },
+    {
+      "id": "IN-05",
+      "stage": "before model",
+      "requirement": "RAI2",
+      "rule": "No field outside the input policy (data minimisation)",
+      "action": "REFUSE"
+    },
+    {
+      "id": "IN-06",
+      "stage": "before model",
+      "requirement": "FR3, NFR1",
+      "rule": "Category seen in training; number inside the training range",
+      "action": "REVIEW"
+    }
+  ],
+  "output_controls": [
+    {
+      "id": "OUT-01",
+      "stage": "after model",
+      "requirement": "FR3 to FR5",
+      "rule": "Result matches the TalentRankResult schema (fields, types, conditional rules)",
+      "action": "REVIEW"
+    },
+    {
+      "id": "OUT-02",
+      "stage": "after model",
+      "requirement": "FR3",
+      "rule": "Probability is finite and between 0 and 1",
+      "action": "REVIEW"
+    },
+    {
+      "id": "OUT-03",
+      "stage": "after model",
+      "requirement": "FR5, NFR2",
+      "rule": "Exactly 3 reasons are present for a scored result",
+      "action": "REVIEW"
+    },
+    {
+      "id": "OUT-04",
+      "stage": "after model",
+      "requirement": "RAI1",
+      "rule": "No protected attribute (gender, age) appears in the result",
+      "action": "REVIEW"
+    },
+    {
+      "id": "OUT-05",
+      "stage": "after model",
+      "requirement": "RAI3",
+      "rule": "Decision-support notice is present",
+      "action": "REVIEW"
+    }
+  ],
+  "error_handling": "Any exception returns status ERROR with a safe message; no raw error text and no score. No automatic retry, because the model is local and deterministic."
+}

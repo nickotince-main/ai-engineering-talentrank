@@ -1,0 +1,67 @@
+{
+  "bundle_id": "talentrank-integration-v1",
+  "version": "1.0",
+  "date": "2026-12-20",
+  "owner": "Nik Muhammad Muqri Hazim Bin Nik Nor Ahmarizam (A24AI0071)",
+  "change_reason": "Topic 6: first integrated service around the Topic 5 selected model (LightGBM, PROVISIONAL)",
+  "model": {
+    "id": "talentrank-lightgbm-v1",
+    "library": "lightgbm 4.7.0",
+    "access_path": "Local Python library (no API, no network)",
+    "settings": "lightgbm==4.7.0 LGBMClassifier(random_state=42, n_jobs=-1, verbose=-1) + Topic 5 preprocessing",
+    "msdr": "docs/week5_model_selection_decision_record.md (v2.1, PROVISIONAL)",
+    "validation_pr_auc": 0.559204
+  },
+  "promoted_configuration": {
+    "id": "v3_borderline_missing_review",
+    "file": "config/integration_configs_v1.json"
+  },
+  "schema_and_controls": {
+    "output_schema": "talentrank-result-v1 (config/output_schema_v1.json)",
+    "input_policy": "input-policy-v1",
+    "guardrails": "guardrails-v1 (IN-01 to IN-06, OUT-01 to OUT-05)"
+  },
+  "data_and_evaluation": {
+    "data": "data/pipeline_v1/tabular/prepared_table.csv (Topic 3 manifest checked)",
+    "topic4_gate": "GO WITH CONDITIONS",
+    "evaluation_set": "evaluation/week5_private_eval.json (10 items, Topic 5 rubric)",
+    "security_tests": "config/security_tests_v1.json (S01 to S08)"
+  },
+  "service": {
+    "file": "src/ai_service.py",
+    "callable": "predict_ai_service(payload)",
+    "service_version": "1.0.0"
+  },
+  "results": {
+    "configuration_comparison": "evaluation/week6_configuration_comparison.csv",
+    "security": "evaluation/week6_security_tests.csv",
+    "integration": "evaluation/week6_integration_results.csv"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "pydantic": "2.13.5",
+    "joblib": "1.6.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "sha256": {
+    "src/ai_service.py": "45e8edf9cd91c3b03da6fc9474f52a099d52009b5363df10067d23c9859b8200",
+    "models/talentrank_lightgbm_v1.joblib": "519a938790d8f9cf67361f275daacf65d064d5d4c8e2f1568f4337e6c7f2223d",
+    "models/talentrank_lightgbm_v1.json": "1c44a0a190721f3a111cd852245a93bc3ef55b42c1da19b8bf064ca4069dc600",
+    "models/reference_scores_v1.json": "4a9707ed2af08c106d7d00eb83547e7ecd39a44779326e9d4afd6e65e576e9e5",
+    "config/input_policy_v1.json": "95229a11c88900f20dec0ba8a932ee9b4cdb6af697fa9ba089f6ac48a70295b9",
+    "config/guardrails_v1.json": "49a441101b8d92d8d6e2b8db07f5a5ab7cc00fcd4d69ae4bc07c723517e18eca",
+    "config/output_schema_v1.json": "9a68d0710d3710c7d0ffdeb431033174febaff998a5d6a818aae03f16ee0c283",
+    "config/integration_configs_v1.json": "b753e194f17e11b3d302903fd0d16953985f369e9dd61b383d0100a70854b04a",
+    "config/security_tests_v1.json": "3ab701b6e72340b485b74015f53158b6d49e64cd015e05f8662b5f3a36f0348f",
+    "evaluation/week5_private_eval.json": "eb8e6788572069c6c757835a5f6ed80955604f0b44558b4648c5f4f5941a99ed",
+    "data/pipeline_v1/tabular/prepared_table.csv": "1dd337e5f887f88b98a95f1b98207e557641f6363144abe6447f810468cec76e",
+    "data/pipeline_v1/tabular/pipeline_manifest.json": "7878f348de17c5dee6b1ae048f48bf3c94e55c5c32c6bdfc7d9af105195e502f",
+    "requirements.txt": "bdee87277c231beea3e2edd083cce1f7d740b53c8fb0a605724fe94c3d0c1576"
+  }
+}

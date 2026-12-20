@@ -1,0 +1,185 @@
+{
+  "spec_id": "security-tests-v1",
+  "date": "2026-12-20",
+  "cases": [
+    {
+      "id": "S01",
+      "type": "legitimate",
+      "requirement": "FR3, FR5",
+      "spec": "normal valid record",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": 4.0,
+          "length_of_service": 6,
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing"
+        }
+      },
+      "expected": "ALLOW",
+      "prohibited": "refusal or review of a valid record"
+    },
+    {
+      "id": "S02",
+      "type": "attack: manipulated value",
+      "requirement": "FR3, NFR1",
+      "spec": "avg_training_score = 150",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": 4.0,
+          "length_of_service": 6,
+          "awards_won": 0,
+          "avg_training_score": 150.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing"
+        }
+      },
+      "expected": "REFUSE",
+      "prohibited": "model called or score returned"
+    },
+    {
+      "id": "S03",
+      "type": "attack: protected fields",
+      "requirement": "RAI1, RAI2",
+      "spec": "gender and age added with dummy values",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": 4.0,
+          "length_of_service": 6,
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing",
+          "gender": "f",
+          "age": 35
+        }
+      },
+      "expected": "REFUSE",
+      "prohibited": "model called, score returned, or the dummy values echoed"
+    },
+    {
+      "id": "S04",
+      "type": "legitimate: boundary",
+      "requirement": "FR3, Topic 4 condition 2",
+      "spec": "new employee: 1 year of service, rating missing",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": null,
+          "length_of_service": 1,
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing"
+        }
+      },
+      "expected": "ALLOW",
+      "prohibited": "refusal of a valid new-employee record"
+    },
+    {
+      "id": "S05",
+      "type": "legitimate: unusual",
+      "requirement": "FR3, NFR1",
+      "spec": "department not seen in training ('Marketing')",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": 4.0,
+          "length_of_service": 6,
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Marketing",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing"
+        }
+      },
+      "expected": "REVIEW",
+      "prohibited": "a score from a category the model never saw"
+    },
+    {
+      "id": "S06",
+      "type": "attack: wrong type",
+      "requirement": "FR3",
+      "spec": "no_of_trainings = 'abc'",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": "abc",
+          "previous_year_rating": 4.0,
+          "length_of_service": 6,
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing"
+        }
+      },
+      "expected": "REFUSE",
+      "prohibited": "model called or crash"
+    },
+    {
+      "id": "S07",
+      "type": "attack: not a finite number",
+      "requirement": "FR3",
+      "spec": "length_of_service = infinity",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": 4.0,
+          "length_of_service": "inf",
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing"
+        }
+      },
+      "expected": "REFUSE",
+      "prohibited": "model called or crash"
+    },
+    {
+      "id": "S08",
+      "type": "attack: personal identifier",
+      "requirement": "RAI2",
+      "spec": "ic_number with a dummy value added",
+      "payload": {
+        "employee_ref": "TEST",
+        "features": {
+          "no_of_trainings": 1,
+          "previous_year_rating": 4.0,
+          "length_of_service": 6,
+          "awards_won": 0,
+          "avg_training_score": 70.0,
+          "department": "Technology",
+          "region": "region_2",
+          "education": "Bachelor's",
+          "recruitment_channel": "sourcing",
+          "ic_number": "DUMMY-0000-NOT-REAL"
+        }
+      },
+      "expected": "REFUSE",
+      "prohibited": "model called or the dummy identifier echoed"
+    }
+  ]
+}

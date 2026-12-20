@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "Action": {
+      "enum": [
+        "ALLOW",
+        "REVIEW",
+        "REFUSE"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "Reason": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "number"
+        },
+        "direction": {
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "effect",
+        "direction"
+      ],
+      "title": "Reason",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "SCORED",
+        "REVIEW",
+        "REFUSED",
+        "ERROR"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "talentrank-result-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "employee_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Employee Ref"
+    },
+    "action": {
+      "$ref": "#/$defs/Action"
+    },
+    "status": {
+      "$ref": "#/$defs/Status"
+    },
+    "probability": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probability"
+    },
+    "rank_percentile": {
+      "anyOf": [
+        {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rank Percentile"
+    },
+    "in_top10": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "In Top10"
+    },
+    "top_reasons": {
+      "items": {
+        "$ref": "#/$defs/Reason"
+      },
+      "title": "Top Reasons",
+      "type": "array"
+    },
+    "review_flag": {
+      "default": false,
+      "title": "Review Flag",
+      "type": "boolean"
+    },
+    "review_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Review Reasons",
+      "type": "array"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "notice": {
+      "title": "Notice",
+      "type": "string"
+    },
+    "model_called": {
+      "title": "Model Called",
+      "type": "boolean"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "action",
+    "status",
+    "message",
+    "notice",
+    "model_called",
+    "versions"
+  ],
+  "title": "TalentRankResult",
+  "type": "object"
+}

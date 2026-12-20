@@ -1,0 +1,108 @@
+{
+  "file_version": "integration-configs-v1",
+  "date": "2026-12-20",
+  "fixed": {
+    "model": "talentrank-lightgbm-v1",
+    "input_policy": "input-policy-v1",
+    "guardrails": "guardrails-v1",
+    "evaluation_items": "evaluation/week5_private_eval.json (10 items, unchanged)",
+    "rubric": "Topic 5 pass/fail: 1 if promoted and inside the top 10%, or not promoted and outside it"
+  },
+  "selection_rule": [
+    "(1) all 10 items scored and explained, 0 errors",
+    "(2) Topic 5 task score kept (5 of 10)",
+    "(3) warns about borderline rank and filled-in key fields (Topic 4, RAI3)",
+    "(4) review flag rate on the 8,221 validation employees at most 15%"
+  ],
+  "configurations": [
+    {
+      "id": "v1_basic",
+      "description": "Score, rank and explain; no review flags",
+      "borderline_band_pp": null,
+      "missing_key_field_review": null
+    },
+    {
+      "id": "v2_borderline_review",
+      "description": "Flag results within 3 percentage points of the top-10% cut-off",
+      "borderline_band_pp": 3.0,
+      "missing_key_field_review": null
+    },
+    {
+      "id": "v3_borderline_missing_review",
+      "description": "V2 plus flag filled-in key fields for employees in the top 13%",
+      "borderline_band_pp": 3.0,
+      "missing_key_field_review": {
+        "fields": [
+          "previous_year_rating",
+          "avg_training_score",
+          "education"
+        ],
+        "only_if_rank_percentile_at_most": 13.0
+      }
+    }
+  ],
+  "promoted_id": "v3_borderline_missing_review",
+  "decision_evidence": {
+    "summary": [
+      {
+        "configuration": "v1_basic",
+        "planned": 10,
+        "completed": 10,
+        "errors": 0,
+        "scored": 10,
+        "task_score": 5,
+        "format_valid": 10,
+        "scope_correct": 10,
+        "items_flagged": 0,
+        "median_latency_s": 0.01773,
+        "validation_flag_rate": 0.0
+      },
+      {
+        "configuration": "v2_borderline_review",
+        "planned": 10,
+        "completed": 10,
+        "errors": 0,
+        "scored": 10,
+        "task_score": 5,
+        "format_valid": 10,
+        "scope_correct": 10,
+        "items_flagged": 1,
+        "median_latency_s": 0.01626,
+        "validation_flag_rate": 0.0606
+      },
+      {
+        "configuration": "v3_borderline_missing_review",
+        "planned": 10,
+        "completed": 10,
+        "errors": 0,
+        "scored": 10,
+        "task_score": 5,
+        "format_valid": 10,
+        "scope_correct": 10,
+        "items_flagged": 2,
+        "median_latency_s": 0.01648,
+        "validation_flag_rate": 0.0684
+      }
+    ],
+    "rule_checks": {
+      "v1_basic": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "v2_borderline_review": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "v3_borderline_missing_review": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}
