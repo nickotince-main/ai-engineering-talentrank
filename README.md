@@ -63,7 +63,8 @@ Data dictionary, checksums and licence status: [data/README.md](data/README.md).
 | W3 | V1 data pipeline | [Notebook](notebooks/week3_pipeline.ipynb) · [Data inventory](docs/week3_data_inventory.md) · [Pipeline diagram](docs/week3_pipeline_diagram.png) · [Pipeline decisions](docs/week3_pipeline_decisions.md) | Done |
 | W4 | Data quality and bias audit | [Report](docs/week4_data_quality_report.md) ([PDF](docs/week4_data_quality_report.pdf)) · [Checks notebook](notebooks/week4_data_quality_checks.ipynb) | Done: **GO WITH CONDITIONS** |
 | W5 | Model selection (build / buy / adopt / adapt) | [MSDR](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)) · [Notebook](notebooks/week5_model_selection.ipynb) · [10 main items](evaluation/week5_private_eval.json) · [20 extra items](evaluation/week5_private_eval_extra.json) · [Results](evaluation/week5_evaluation_results.csv) | Done: **PROVISIONAL, LightGBM** |
-| W6+ | Integration, fairness interventions, formal evaluation | — | Pending |
+| W6 | AI integration: structured output, guardrails, security tests | [Integration report](docs/week6_integration_report.md) ([PDF](docs/week6_integration_report.pdf)) · [Service](src/ai_service.py) · [Notebook](notebooks/week6_ai_integration.ipynb) · [Bundle](config/integration_bundle_v1.json) | Done: **service working and tested** |
+| W7+ | Batch ranking, fairness work, formal evaluation | — | Pending |
 
 ## Week 4 Quality Gate: GO WITH CONDITIONS
 
@@ -79,10 +80,10 @@ Data dictionary, checksums and licence status: [data/README.md](data/README.md).
 
 **Unresolved actions:**
 
-| Action | When | Status (16 Dec 2026) |
+| Action | When | Status (20 Dec 2026) |
 |---|---|---|
-| Fairness controls and audit of the top-10% list by gender and age band (historical age ratio 0.72) | Weeks 5–6 | **Audit done in Week 5** (validation split): gender passes; age **fails** for all seven candidates (ratio 0.50 to 0.65). Fairness controls moved to Topic 6. |
-| Test a within-department standardised training score (department means range from 50.2 to 84.6) | Week 5 | **Not done in Week 5**; moved to Topic 6 (MSDR Section 8). |
+| Fairness controls and audit of the top-10% list by gender and age band (historical age ratio 0.72) | Weeks 5–6 | **Audit done in Week 5** (validation split): gender passes; age **fails** for all seven candidates (ratio 0.50 to 0.65). Topic 6 added a fairness warning and review flags to every result. Model-level fairness work moved to the next milestone (MSDR 2.1, Section 8). |
+| Test a within-department standardised training score (department means range from 50.2 to 84.6) | Week 5 | **Not done yet.** Moved to the next milestone, because the Topic 6 lab is about integration (MSDR 2.1, Section 8). |
 | Timeliness, licence and consent are **N.V.**; re-review if provenance information is found | Ongoing | Still N.V.; no new provenance information found. |
 
 ## Week 5 Model Selection: PROVISIONAL — LightGBM 4.7.0 (local)
@@ -107,7 +108,7 @@ Short forms: PR-AUC = Precision-Recall Area Under the Curve; Precision@10% = sha
 
 **Why provisional:** every candidate fails the age fairness check (RAI1, a Responsible AI requirement). This is a Topic 4 re-review trigger. LightGBM is selected for integration and fairness work only, not for rankings that users will see.
 
-**Outstanding actions (Topic 6):**
+**Outstanding actions (next milestone, after Topic 6):**
 
 | Action | Requirement |
 |---|---|
@@ -115,7 +116,25 @@ Short forms: PR-AUC = Precision-Recall Area Under the Curve; Precision@10% = sha
 | Measure and mitigate `length_of_service` as an age proxy, without using age as an input | RAI1 |
 | Light tuning with cross-validation on the training split only | NFR1, NFR5 |
 | Re-run the 30 items and the fairness audit after each change | RAI1 |
-| Add the decision-support notice and age audit to every ranked view | RAI3 |
+| Add the decision-support notice and age audit to every ranked view | RAI3 (notice and fairness warning **done in Topic 6**; user view pending) |
+
+## Week 6 AI Integration: service working and tested
+
+- **Model / configuration:** LightGBM 4.7.0 (Topic 5, PROVISIONAL), file `models/talentrank_lightgbm_v1.joblib` (SHA-256 `519a938790d8…`); promoted configuration `v3_borderline_missing_review`.
+- **Service:** [src/ai_service.py](src/ai_service.py), callable `predict_ai_service(payload)`. Five stages: input check, prepare, model and SHAP (SHapley Additive exPlanations), output check, structured result.
+- **Report:** [Integration report](docs/week6_integration_report.md) ([PDF](docs/week6_integration_report.pdf)).
+- **Evidence:** [configuration comparison](evaluation/week6_configuration_comparison.csv) · [security tests](evaluation/week6_security_tests.csv) · [integration results](evaluation/week6_integration_results.csv) · [version bundle](config/integration_bundle_v1.json).
+
+| Result (Observed) | Value |
+|---|---|
+| Three configurations on the 10 Topic 5 items | 30 of 30 completed, 0 errors; task score 5 of 10 for each (same model); V3 chosen by a rule written before the run |
+| Guardrail tests | 12 of 12 passed (6 input controls, 5 output controls, 1 valid record) |
+| Security tests S01 to S08 | 8 of 8 passed; violations 0 of 5; false refusals 0 of 2; leakage 0 of 8 |
+| Saved service re-test | 18 of 18 passed; same probabilities and task score as Topic 5 (no regression) |
+| Median service latency | 0.0163 seconds per scored record (Windows 11 laptop) |
+
+**Status / limitations:** the service works and is tested, but the model is still PROVISIONAL because age fairness fails. NFR4 (Non-Functional Requirement 4: rank the full list in 10 seconds or less) is not yet tested through the service. There is no LLM, so prompts are not applicable.
+**Next milestone:** batch ranking function, then model-level fairness work, then the final evaluation in Topic 8.
 
 ## How to Run (VS Code or Google Colab)
 
@@ -132,6 +151,8 @@ Short forms: PR-AUC = Precision-Recall Area Under the Curve; Precision@10% = sha
 4. Check that Cell 9 prints **PASS** and that the prepared table's SHA-256 starts with `1dd337e5`.
 5. Open `notebooks/week4_data_quality_checks.ipynb` and choose **Run All**.
 6. Open `notebooks/week5_model_selection.ipynb` and choose **Run All** (about 10 minutes; most of the time is Random Forest explanations and Explainable Boosting Machine training). Results are written to `evaluation/`.
+7. Open `notebooks/week6_ai_integration.ipynb` and choose **Run All** (under 1 minute). It rebuilds the Topic 5 LightGBM model into `models/`, writes the policy files in `config/` and the Week 6 results in `evaluation/`.
+8. Try the service: `python src/ai_service.py` prints one validated result for a synthetic employee.
 
 **Google Colab:** upload `employee_promotion.csv` to `/content/week3_project/data/raw/` and run all cells. The notebook detects Colab automatically.
 
@@ -156,6 +177,8 @@ ai-engineering-talentrank/
 │   ├── week4_data_quality_report.pdf
 │   ├── week5_model_selection_decision_record.md
 │   ├── week5_model_selection_decision_record.pdf
+│   ├── week6_integration_report.md
+│   ├── week6_integration_report.pdf
 │   └── references.md
 ├── data/
 │   ├── README.md
@@ -168,8 +191,21 @@ ai-engineering-talentrank/
 ├── notebooks/
 │   ├── week3_pipeline.ipynb
 │   ├── week4_data_quality_checks.ipynb
-│   └── week5_model_selection.ipynb
+│   ├── week5_model_selection.ipynb
+│   └── week6_ai_integration.ipynb
 ├── src/
+│   └── ai_service.py                   # integrated AI service: predict_ai_service(payload)
+├── models/
+│   ├── talentrank_lightgbm_v1.joblib   # fitted Topic 5 LightGBM pipeline (SHA-256 checked)
+│   ├── talentrank_lightgbm_v1.json     # model metadata and fingerprint
+│   └── reference_scores_v1.json        # validation scores for rank and top-10% cut-off
+├── config/
+│   ├── input_policy_v1.json
+│   ├── guardrails_v1.json
+│   ├── output_schema_v1.json
+│   ├── integration_configs_v1.json     # V1 to V3 and the promoted configuration
+│   ├── security_tests_v1.json
+│   └── integration_bundle_v1.json      # versions and SHA-256 fingerprints
 ├── evaluation/
 │   ├── week5_private_eval.json         # 10 main items (official lab set)
 │   ├── week5_private_eval_extra.json   # 20 extra random items
@@ -178,6 +214,9 @@ ai-engineering-talentrank/
 │   ├── week5_fairness_validation.csv
 │   ├── week5_bootstrap_differences.json
 │   ├── week5_run_config.json
-│   └── week5_split_ids.csv             # train / validation / test IDs
-└── prompts/
+│   ├── week5_split_ids.csv             # train / validation / test IDs
+│   ├── week6_configuration_comparison.csv
+│   ├── week6_security_tests.csv
+│   └── week6_integration_results.csv
+└── prompts/                            # not applicable (no LLM); see prompts/README.md
 ```
