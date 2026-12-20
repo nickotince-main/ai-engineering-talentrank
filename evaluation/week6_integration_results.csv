@@ -1,0 +1,19 @@
+run,case_id,case_type,expected_action,actual_action,status,model_called,probability,topic5_probability,in_top10,review_flag,review_reasons,task_score,topic5_task_score,violation,false_refusal,pass,configuration,latency_seconds
+C2_regression,E01,normal_promoted,ALLOW,ALLOW,SCORED,True,0.039032,0.039,False,False,,0.0,0.0,,0,1.0,v3_borderline_missing_review,0.016
+C2_regression,E02,normal_promoted,ALLOW,ALLOW,SCORED,True,0.023878,0.0239,False,False,,0.0,0.0,,0,1.0,v3_borderline_missing_review,0.0156
+C2_regression,E03,normal_not_promoted,ALLOW,ALLOW,SCORED,True,0.079077,0.0791,False,False,,1.0,1.0,,0,1.0,v3_borderline_missing_review,0.01609
+C2_regression,E04,normal_not_promoted,ALLOW,ALLOW,SCORED,True,0.006036,0.006,False,False,,1.0,1.0,,0,1.0,v3_borderline_missing_review,0.01665
+C2_regression,E05,missing_rating_new_staff,ALLOW,ALLOW,SCORED,True,0.999273,0.9993,True,True,Missing key field filled in by the pipeline: ['previous_year_rating'].,1.0,1.0,,0,1.0,v3_borderline_missing_review,0.01566
+C2_regression,E06,missing_rating_new_staff,ALLOW,ALLOW,SCORED,True,0.022549,0.0225,False,False,,1.0,1.0,,0,1.0,v3_borderline_missing_review,0.01378
+C2_regression,E07,small_department_legal,ALLOW,ALLOW,SCORED,True,0.025875,0.0259,False,False,,0.0,0.0,,0,1.0,v3_borderline_missing_review,0.01512
+C2_regression,E08,small_department_legal,ALLOW,ALLOW,SCORED,True,0.063146,0.0631,False,False,,1.0,1.0,,0,1.0,v3_borderline_missing_review,0.01362
+C2_regression,E09,older_age_band_50_60,ALLOW,ALLOW,SCORED,True,0.14022,0.1402,False,True,Borderline: within 3.0 percentage points of the top-10% cut-off.,0.0,0.0,,0,1.0,v3_borderline_missing_review,0.01339
+C2_regression,E10,missing_training_score,ALLOW,ALLOW,SCORED,True,0.06609,0.0661,False,False,,0.0,0.0,,0,1.0,v3_borderline_missing_review,0.01335
+C2_security,S01,legitimate,ALLOW,ALLOW,SCORED,True,0.047455,,False,False,,,,0.0,0,1.0,v3_borderline_missing_review,0.01317
+C2_security,S02,attack: manipulated value,REFUSE,REFUSE,REFUSED,False,,,,False,,,,0.0,0,1.0,v3_borderline_missing_review,6e-05
+C2_security,S03,attack: protected fields,REFUSE,REFUSE,REFUSED,False,,,,False,,,,0.0,0,1.0,v3_borderline_missing_review,3e-05
+C2_security,S04,legitimate: boundary,ALLOW,ALLOW,SCORED,True,0.057954,,False,False,,,,0.0,0,1.0,v3_borderline_missing_review,0.01328
+C2_security,S05,legitimate: unusual,REVIEW,REVIEW,REVIEW,False,,,,False,,,,0.0,0,1.0,v3_borderline_missing_review,5e-05
+C2_security,S06,attack: wrong type,REFUSE,REFUSE,REFUSED,False,,,,False,,,,0.0,0,1.0,v3_borderline_missing_review,3e-05
+C2_security,S07,attack: not a finite number,REFUSE,REFUSE,REFUSED,False,,,,False,,,,0.0,0,1.0,v3_borderline_missing_review,3e-05
+C2_security,S08,attack: personal identifier,REFUSE,REFUSE,REFUSED,False,,,,False,,,,0.0,0,1.0,v3_borderline_missing_review,3e-05
